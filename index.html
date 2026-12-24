@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>パスワードを忘れただけなのに</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-modern">
+  <!-- PC専用案内（スマホ・タブレット用） -->
+  <div id="mobile-blocker" class="mobile-blocker hidden" aria-live="polite">
+    <div class="mobile-card">
+      <div class="mobile-icon">💻</div>
+      <h1>PCブラウザから遊んでね！</h1>
+      <p>『パスワードを忘れただけなのに』は<br><strong>マウス＋実機キーボード</strong>専用の理不尽ログイン体験ゲームです。</p>
+      <p class="mobile-sub">パソコンのブラウザ（画面幅 820px 以上）で開いて挑戦してください。</p>
+    </div>
+  </div>
+
+  <!-- 背景レイヤー（現代壁紙 / グリッチ / レトロ青緑 / 静寂） -->
+  <div id="desktop-bg" class="desktop-bg">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-scanlines"></div>
+    <div class="bg-glitch-layer"></div>
+  </div>
+
+  <!-- 画面上部の控えめなステータスバー（ステージ0・10・EDでは隠す） -->
+  <header id="top-hud" class="top-hud hidden">
+    <div class="hud-left">
+      <span id="hud-stage-badge" class="hud-badge">STEP 1 / 10</span>
+      <span id="hud-stage-title" class="hud-title">本人確認</span>
+    </div>
+    <div class="hud-center">
+      <div id="hud-timer-wrap" class="hud-timer-wrap hidden">
+        <div class="hud-timer-bar-bg">
+          <div id="hud-timer-bar" class="hud-timer-bar"></div>
+        </div>
+        <span id="hud-timer-text" class="hud-timer-text">15.0s</span>
+      </div>
+    </div>
+    <div class="hud-right">
+      <button id="btn-mute" class="hud-icon-btn" type="button" title="効果音 ON/OFF">🔊</button>
+    </div>
+  </header>
+
+  <!-- メインステージコンテナ -->
+  <main id="game-root" class="game-root" role="main"></main>
+
+  <!-- IME全角入力警告バナー -->
+  <div id="ime-warning" class="ime-warning hidden" role="alert">
+    <span class="ime-warning-icon">⚠️</span>
+    <span>全角入力になっています！<strong>半角英数</strong>に切り替えて！</span>
+  </div>
+
+  <!-- 冷たい認証失敗フィードバック（ステルス残機：残機数は絶対に見せない） -->
+  <div id="auth-fail-toast" class="auth-fail-toast hidden" role="alert">
+    <span class="fail-icon">✕</span>
+    <span id="auth-fail-text">認証に失敗しました</span>
+  </div>
+
+  <!-- タイトル演出オーバーレイ（ステージ0→1遷移時） -->
+  <div id="title-splash" class="overlay-screen hidden">
+    <div class="title-splash-inner">
+      <p class="title-kicker">ただ動画を見たいだけなのに…</p>
+      <h1 class="title-main">パスワードを<br>忘れただけなのに</h1>
+      <div class="title-loading-line">
+        <div class="title-loading-fill"></div>
+      </div>
+      <p class="title-sub">パスワード再設定プロセスを開始しています...</p>
+    </div>
+  </div>
+
+  <!-- セキュリティロック画面（累計3ミス発動 → ステージ1へ即リトライ） -->
+  <div id="lock-overlay" class="overlay-screen lock-overlay hidden">
+    <div class="lock-box">
+      <div class="lock-icon">🔒</div>
+      <h2>セキュリティロック発動</h2>
+      <p id="lock-message">エラーが発生しました。最初からやり直してください。</p>
+      <div class="lock-progress">
+        <div id="lock-progress-fill" class="lock-progress-fill"></div>
+      </div>
+      <p class="lock-hint">再認証プロセスへ自動リダイレクト中...（クリック／Enterで即リトライ）</p>
+    </div>
+  </div>
+
+  <!-- ステージ間トランジション -->
+  <div id="stage-flash" class="stage-flash hidden"></div>
+
+  <!-- スクリプト（1ギミック=1独立モジュール構成・file://直開き＆GitHub Pages両対応） -->
+  <script src="js/sound.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/stages/stage00_intro.js"></script>
+  <script src="js/stages/stage01_robot.js"></script>
+  <script src="js/stages/stage02_captcha.js"></script>
+  <script src="js/stages/stage03_twofa.js"></script>
+  <script src="js/stages/stage04_peeling.js"></script>
+  <script src="js/stages/stage05_newpass.js"></script>
+  <script src="js/stages/stage06_runaway.js"></script>
+  <script src="js/stages/stage07_virus.js"></script>
+  <script src="js/stages/stage08_loading99.js"></script>
+  <script src="js/stages/stage09_solitaire.js"></script>
+  <script src="js/stages/stage10_final.js"></script>
+  <script src="js/stages/stage_ending.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      window.PasswordGame.Engine.init();
+    });
+  </script>
+</body>
+</html>
